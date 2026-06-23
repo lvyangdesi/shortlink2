@@ -1,25 +1,37 @@
 package com.example.shortlink2.entity;
 
 public class UrlMapping {
-    private String shortCode;    // 短码，比如 "abc123"
-    private String longUrl;      // 长链接
-    private Long createTime;     // 创建时间戳
+    private Long id;
+    private String shortCode;
+    private String longUrl;
+    private Long createTime;      // ← 注意是 Long
+    private Integer visitCount;
+    private Long expireTime;      // 可为 null
+    private Integer status;
 
-    // 构造方法（必须要有！）
     public UrlMapping() {}
 
     public UrlMapping(String shortCode, String longUrl) {
         this.shortCode = shortCode;
         this.longUrl = longUrl;
         this.createTime = System.currentTimeMillis();
+        this.visitCount = 0;
+        this.status = 1;
     }
 
-    // Getter 和 Setter（IDEA可以自动生成！）
-    // 快捷键：Alt + Insert → Getter and Setter
+    // Getter & Setter（必须要有！）
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
     public String getShortCode() { return shortCode; }
     public void setShortCode(String shortCode) { this.shortCode = shortCode; }
     public String getLongUrl() { return longUrl; }
     public void setLongUrl(String longUrl) { this.longUrl = longUrl; }
     public Long getCreateTime() { return createTime; }
     public void setCreateTime(Long createTime) { this.createTime = createTime; }
+    public Integer getVisitCount() { return visitCount; }
+    public void setVisitCount(Integer visitCount) { this.visitCount = visitCount; }
+    public Long getExpireTime() { return expireTime; }
+    public void setExpireTime(Long expireTime) { this.expireTime = expireTime; }
+    public Integer getStatus() { return status; }
+    public void setStatus(Integer status) { this.status = status; }
 }

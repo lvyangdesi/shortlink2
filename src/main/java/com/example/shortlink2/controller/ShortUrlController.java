@@ -25,10 +25,18 @@ public class ShortUrlController {
     public void redirect(@PathVariable String shortCode, HttpServletResponse response) throws IOException {
         String longUrl = shortUrlService.getLongUrl(shortCode);
         if (longUrl == null) {
+            response.setContentType("text/plain;charset=UTF-8");
             response.setStatus(HttpServletResponse.SC_NOT_FOUND);
             response.getWriter().write("短链接不存在啦！(╥﹏╥)");
             return;
         }
-        response.sendRedirect(longUrl);
+
+        // 用 Spring 工具编码 URL
+        String encodedUrl = org.springframework.web.util.UriComponentsBuilder
+                .fromHttpUrl(longUrl)
+                .build()
+                .encode(java.nio.charset.StandardCharsets.UTF_8)
+                .toUriString();
+        response.sendRedirect(encodedUrl);
     }
 }

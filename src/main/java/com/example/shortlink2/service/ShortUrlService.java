@@ -1,13 +1,15 @@
 package com.example.shortlink2.service;
 
 import com.example.shortlink2.entity.UrlMapping;
+import com.example.shortlink2.mapper.ShortUrlMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class ShortUrlService {
-    private final Map<String, UrlMapping> urlMap = new ConcurrentHashMap<>();
+
+    @Autowired
+    private ShortUrlMapper shortUrlMapper;
 
     private String generateShortCode() {
         long timestamp = System.currentTimeMillis();
@@ -18,13 +20,12 @@ public class ShortUrlService {
     public String createShortUrl(String longUrl) {
         String shortCode = generateShortCode();
         UrlMapping mapping = new UrlMapping(shortCode, longUrl);
-        urlMap.put(shortCode, mapping);
+        shortUrlMapper.insert(mapping);
         return "http://localhost:8080/api/" + shortCode;
     }
 
     public String getLongUrl(String shortCode) {
-        UrlMapping mapping = urlMap.get(shortCode);
-        if (mapping == null) return null;
-        return mapping.getLongUrl();
+        UrlMapping mapping = shortUrlMapper.findByShortCode(shortCode);
+        return mapping != null ? mapping.getLongUrl() : null;
     }
 }
