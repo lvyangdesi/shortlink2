@@ -2,7 +2,7 @@
   <div id="app">
     <div class="container">
       <h1>🔗 短链接生成器</h1>
-      <p class="subtitle">本小姐帮你把长链接变短！(๑¯◡¯๑)</p>
+      <p class="subtitle">帮你把长链接变短！(๑¯◡¯๑)</p>
 
       <div class="input-group">
         <input
